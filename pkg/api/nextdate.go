@@ -10,6 +10,7 @@ import (
 
 const dateLayout = "20060102"
 
+// NextDate вычисляет следующую дату выполнения задачи по правилу repeat.
 func NextDate(now time.Time, dstart string, repeat string) (string, error) {
 
 	if repeat == "" {
@@ -37,6 +38,7 @@ func NextDate(now time.Time, dstart string, repeat string) (string, error) {
 	}
 }
 
+// nextDaily вычисляет следующую дату для правила d
 func nextDaily(now time.Time, dstart time.Time, parts []string) (string, error) {
 	if len(parts) != 2 {
 		return "", errors.New("invalid daily rule")
@@ -60,6 +62,7 @@ func nextDaily(now time.Time, dstart time.Time, parts []string) (string, error) 
 
 }
 
+// nextYearly вычисляет следующую дату для ежегодного повторения.
 func nextYearly(now time.Time, dstart time.Time) (string, error) {
 	dstart = dstart.AddDate(1, 0, 0)
 	for !afterNow(dstart, now) {
@@ -69,6 +72,8 @@ func nextYearly(now time.Time, dstart time.Time) (string, error) {
 	return dstart.Format(dateLayout), nil
 }
 
+// nextWeekly ищет ближайшую дату после now,
+// день недели которой указан в правиле w.
 func nextWeekly(now time.Time, parts []string) (string, error) {
 
 	if len(parts) != 2 {
@@ -105,6 +110,7 @@ func nextWeekly(now time.Time, parts []string) (string, error) {
 
 }
 
+// nextMonthly вычисляет следующую дату для ежемесячного повторения.
 func nextMonthly(now time.Time, dstart time.Time, parts []string) (string, error) {
 	if len(parts) < 2 || len(parts) > 3 {
 		return "", errors.New("invalid monthly rule")
