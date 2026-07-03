@@ -1,16 +1,17 @@
 package server
 
 import (
-	"go_final_project/pkg/api"
 	"log"
 	"net/http"
 	"os"
+
+	"go_final_project/pkg/api"
 )
 
 func Start() error {
 	webDir := "web"
 
-	api.Init()
+	api.Init(os.Getenv("TODO_PASSWORD"))
 
 	http.Handle("/", http.FileServer(http.Dir(webDir)))
 

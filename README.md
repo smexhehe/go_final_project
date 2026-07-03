@@ -144,8 +144,9 @@ docker build -t todo-app .
 ```bash
 docker run --rm \
   -p 7540:7540 \
-  -v "$(pwd)/scheduler.db:/data/scheduler.db" \
+  -e TODO_PORT=7540 \
   -e TODO_PASSWORD=123 \
+  -v "$(pwd)/scheduler.db:/data/scheduler.db" \
   todo-app
 ```
 
@@ -160,14 +161,13 @@ http://localhost:7540
 ```bash
 docker run --rm \
   -p 7540:7540 \
+  -e TODO_PORT=7540 \
   -v "$(pwd)/scheduler.db:/data/scheduler.db" \
   todo-app
 ```
-
-В Docker-образе используются переменные окружения:
+В Docker-образе задан путь к базе данных:
 
 ```text
-TODO_PORT=7540
 TODO_DBFILE=/data/scheduler.db
 ```
 
@@ -177,6 +177,6 @@ TODO_DBFILE=/data/scheduler.db
 ./scheduler.db -> /data/scheduler.db
 ```
 
-Параметр `-p 7540:7540` пробрасывает порт контейнера на локальный компьютер.
+Параметр `-p 7540:7540` пробрасывает порт с локального компьютера в контейнер. Значение `TODO_PORT=7540` должно совпадать с портом внутри контейнера.
 
 Параметр `-v "$(pwd)/scheduler.db:/data/scheduler.db"` позволяет контейнеру использовать SQLite-базу данных из директории проекта.

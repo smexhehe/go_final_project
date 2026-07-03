@@ -5,7 +5,6 @@ import (
 	"encoding/hex"
 	"encoding/json"
 	"net/http"
-	"os"
 
 	"github.com/golang-jwt/jwt/v5"
 )
@@ -28,16 +27,16 @@ func signinHandler(w http.ResponseWriter, r *http.Request) {
 		writeJson(w, map[string]any{"error": "invalid request body"}, http.StatusBadRequest)
 		return
 	}
-	pass := os.Getenv("TODO_PASSWORD")
-	if req.Password != pass {
+
+	if req.Password != password {
 		writeJson(w, map[string]any{"error": "invalid password"}, http.StatusUnauthorized)
 		return
 	}
 	claims := Claims{
-		Hash: passwordHash(pass),
+		Hash: passwordHash(password),
 	}
 	token := jwt.NewWithClaims(jwt.SigningMethodHS256, claims)
-	signedToken, err := token.SignedString([]byte(pass))
+	signedToken, err := token.SignedString([]byte(password))
 	if err != nil {
 		writeJson(w, map[string]any{"error": "failed to generate token"}, http.StatusInternalServerError)
 		return

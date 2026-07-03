@@ -2,7 +2,6 @@ package api
 
 import (
 	"net/http"
-	"os"
 
 	"github.com/golang-jwt/jwt/v5"
 )
@@ -11,9 +10,8 @@ import (
 // Проверка включается только если задана переменная окружения TODO_PASSWORD.
 func auth(next http.HandlerFunc) http.HandlerFunc {
 	return http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
-		pass := os.Getenv("TODO_PASSWORD")
 
-		if len(pass) > 0 {
+		if len(password) > 0 {
 			var tokenString string
 
 			cookie, err := r.Cookie("token")
@@ -26,10 +24,10 @@ func auth(next http.HandlerFunc) http.HandlerFunc {
 			claims := &Claims{}
 
 			token, err := jwt.ParseWithClaims(tokenString, claims, func(token *jwt.Token) (interface{}, error) {
-				return []byte(pass), nil
+				return []byte(password), nil
 			})
 
-			if err == nil && token.Valid && claims.Hash == passwordHash(pass) {
+			if err == nil && token.Valid && claims.Hash == passwordHash(password) {
 				valid = true
 			}
 

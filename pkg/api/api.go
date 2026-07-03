@@ -4,7 +4,11 @@ import (
 	"net/http"
 )
 
-func Init() {
+var password string
+
+func Init(pass string) {
+	password = pass
+
 	http.HandleFunc("/api/nextdate", nextDayHandler)
 	http.HandleFunc("/api/task", auth(taskHandler))
 	http.HandleFunc("/api/tasks", auth(tasksHandler))

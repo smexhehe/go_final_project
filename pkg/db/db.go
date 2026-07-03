@@ -47,6 +47,8 @@ func Init(dbFile string) error {
 		log.Println("database does not exist, creating schema")
 		_, err = db.Exec(schema)
 		if err != nil {
+			db.Close()
+			db = nil
 			return fmt.Errorf("create database schema: %w", err)
 		}
 

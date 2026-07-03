@@ -33,30 +33,10 @@ func Tasks(limit int, search string) ([]*Task, error) {
 
 	tasks := []*Task{}
 	if search == "" {
-		rows, err := db.Query(`SELECT id, date, title, comment, repeat FROM scheduler ORDER BY date LIMIT ?`,
-			limit)
-		if err != nil {
-			return tasks, fmt.Errorf("error query: %w", err)
-		}
-		defer rows.Close()
-
-		return scanTasks(rows, tasks)
-
-	} else if data, err := time.Parse("02.01.2006", search); err == nil {
-		//Выборка задач дате
-		rows, err := db.Query(`SELECT id, date, title, comment, repeat FROM scheduler WHERE date = ? ORDER BY date LIMIT ?`,
-			data.Format("20060102"), limit)
-		if err != nil {
-			return tasks, fmt.Errorf("error query: %w", err)
-		}
-		defer rows.Close()
-
-		return scanTasks(rows, tasks)
-
-	} else {
-		//Выборка задач по заголовку или комментарию
-		rows, err := db.Query(`SELECT id, date, title, comment, repeat FROM scheduler WHERE title LIKE ? OR comment LIKE ? ORDER BY date LIMIT ?`,
-			"%"+search+"%", "%"+search+"%", limit)
+		rows, err := db.Query(
+			`SELECT id, date, title, comment, repeat FROM scheduler ORDER BY date LIMIT ?`,
+			limit,
+		)
 		if err != nil {
 			return tasks, fmt.Errorf("error query: %w", err)
 		}
@@ -64,6 +44,34 @@ func Tasks(limit int, search string) ([]*Task, error) {
 
 		return scanTasks(rows, tasks)
 	}
+
+	data, err := time.Parse("02.01.2006", search)
+	if err == nil {
+		rows, err := db.Query(
+			`SELECT id, date, title, comment, repeat FROM scheduler WHERE date = ? ORDER BY date LIMIT ?`,
+			data.Format("20060102"),
+			limit,
+		)
+		if err != nil {
+			return tasks, fmt.Errorf("error query: %w", err)
+		}
+		defer rows.Close()
+
+		return scanTasks(rows, tasks)
+	}
+
+	rows, err := db.Query(
+		`SELECT id, date, title, comment, repeat FROM scheduler WHERE title LIKE ? OR comment LIKE ? ORDER BY date LIMIT ?`,
+		"%"+search+"%",
+		"%"+search+"%",
+		limit,
+	)
+	if err != nil {
+		return tasks, fmt.Errorf("error query: %w", err)
+	}
+	defer rows.Close()
+
+	return scanTasks(rows, tasks)
 
 }
 

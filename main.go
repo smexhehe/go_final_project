@@ -1,9 +1,10 @@
 package main
 
 import (
+	"log"
+
 	"go_final_project/pkg/db"
 	"go_final_project/pkg/server"
-	"log"
 )
 
 func main() {
@@ -13,8 +14,8 @@ func main() {
 	}
 	defer db.CloseDB()
 
-	err = server.Start()
-	if err != nil {
-		log.Fatal(err)
+	if err := server.Start(); err != nil {
+		log.Println(err)
+		return
 	}
 }

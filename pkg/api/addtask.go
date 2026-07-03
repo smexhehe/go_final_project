@@ -3,10 +3,10 @@ package api
 import (
 	"encoding/json"
 	"fmt"
-	"go_final_project/pkg/db"
-
 	"net/http"
 	"time"
+
+	"go_final_project/pkg/db"
 )
 
 func addTaskHandler(w http.ResponseWriter, r *http.Request) {

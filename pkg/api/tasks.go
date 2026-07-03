@@ -1,9 +1,12 @@
 package api
 
 import (
-	"go_final_project/pkg/db"
 	"net/http"
+
+	"go_final_project/pkg/db"
 )
+
+const tasksLimit = 50
 
 type TasksResp struct {
 	Tasks []*db.Task `json:"tasks"`
@@ -11,7 +14,7 @@ type TasksResp struct {
 
 func tasksHandler(w http.ResponseWriter, r *http.Request) {
 	search := r.FormValue("search")
-	tasks, err := db.Tasks(50, search) // в параметре максимальное количество записей
+	tasks, err := db.Tasks(tasksLimit, search)
 	if err != nil {
 		writeJson(w, map[string]any{"error": err.Error()}, http.StatusBadRequest)
 		return
