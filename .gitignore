@@ -1,0 +1,11 @@
+.env
+data/
+results/
+*.jtl
+report/
+scheduler.db
+*.db
+*.db-wal
+*.db-shm
+jmeter.log
+*.backup.db
